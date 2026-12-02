@@ -9,8 +9,8 @@
   <link rel="icon" type="image/svg+xml" href="static/assets/favicon.svg">
   <script src="static/theme.js?v=2"></script>
   <link rel="stylesheet" href="static/home.css?v=3">
-  <link rel="stylesheet" href="static/styles.css?v=3">
-  <script src="static/script.js?v=2" defer></script>
+  <link rel="stylesheet" href="static/styles.css?v=4">
+  <script src="static/script.js?v=3" defer></script>
 </head>
 <body class="profile-page" id="inizio">
   <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -82,10 +82,10 @@
                     <img src="static/assets/societa-conto.webp" width="2720" height="1400" loading="lazy" alt="Conto con due espressi e un cornetto, per un totale di 4,20 euro.">
                   </picture>
                 </a>
-                <a hidden data-caption="Società Operaia · cassa desktop" href="static/assets/societa-cassa-desktop.webp" aria-label="Ingrandisci la cassa desktop di Società Operaia">
+                <a hidden data-caption="Cassa desktop" href="static/assets/societa-cassa-desktop.webp" aria-label="Ingrandisci la cassa desktop di Società Operaia">
                   <img src="static/assets/societa-cassa-desktop.webp" width="2160" height="1350" loading="lazy" alt="Cassa desktop: categorie a sinistra, prodotti al centro, conto e tastierino a destra.">
                 </a>
-                <a hidden data-caption="WhereIn · panoramica ordini" href="static/assets/wherein-dashboard-demo.webp" aria-label="Ingrandisci la panoramica ordini di WhereIn">
+                <a hidden data-caption="Ordini WhereIn" href="static/assets/wherein-dashboard-demo.webp" aria-label="Ingrandisci la panoramica ordini di WhereIn">
                   <img src="static/assets/wherein-dashboard-demo.webp" width="2160" height="1901" loading="lazy" alt="Panoramica WhereIn con ordini recenti, stati e riepilogo delle consegne. Dati dimostrativi.">
                 </a>
               </div>
@@ -93,7 +93,7 @@
                 <a class="enlarge-shot" href="static/assets/wherein-ordine.webp">Ingrandisci</a>
                 <div class="trip-controls" hidden>
                   <button type="button" aria-label="Schermata precedente"><i class="arrow" aria-hidden="true"></i></button>
-                  <span aria-live="polite" aria-atomic="true">WhereIn · 1 di 4</span>
+                  <span aria-live="polite" aria-atomic="true">WhereIn</span>
                   <button type="button" aria-label="Schermata successiva"><i class="arrow" aria-hidden="true"></i></button>
                 </div>
               </div>
@@ -116,11 +116,21 @@
           <article class="project-card">
             <div class="trip-gallery" data-gallery="Foto" role="group" aria-label="Foto del viaggio con WhereIn">
               <div class="project-media">
-                <img src="static/assets/wherein-cala.webp" width="1200" height="900" loading="lazy" alt="Una caletta tra pareti rocciose, con un ponte ad archi e le case sopra la spiaggia.">
-                <img hidden src="static/assets/wherein-faraglioni.webp" width="750" height="1000" loading="lazy" alt="Due faraglioni al largo della scogliera, con la schiuma delle onde ai piedi delle rocce.">
-                <img hidden src="static/assets/wherein-costa.webp" width="750" height="1000" loading="lazy" alt="La costa vista dall’alto, tra un pendio verde e una parete di roccia a picco sul mare.">
-                <img hidden src="static/assets/wherein-trulli.webp" width="750" height="1000" loading="lazy" alt="Tetti conici in pietra sopra le facciate bianche dei trulli.">
-                <img hidden src="static/assets/wherein-cantina.webp" width="1200" height="900" loading="lazy" alt="Un corridoio in cantina tra due file di grandi vasche.">
+                <a href="static/assets/wherein-cala.webp" data-caption="Cala" aria-label="Ingrandisci: Cala">
+                  <img src="static/assets/wherein-cala.webp" width="1200" height="900" loading="lazy" alt="Una caletta tra pareti rocciose, con un ponte ad archi e le case sopra la spiaggia.">
+                </a>
+                <a hidden href="static/assets/wherein-faraglioni.webp" data-caption="Faraglioni" aria-label="Ingrandisci: Faraglioni">
+                  <img src="static/assets/wherein-faraglioni.webp" width="750" height="1000" loading="lazy" alt="Due faraglioni al largo della scogliera, con la schiuma delle onde ai piedi delle rocce.">
+                </a>
+                <a hidden href="static/assets/wherein-costa.webp" data-caption="Costa" aria-label="Ingrandisci: Costa">
+                  <img src="static/assets/wherein-costa.webp" width="750" height="1000" loading="lazy" alt="La costa vista dall’alto, tra un pendio verde e una parete di roccia a picco sul mare.">
+                </a>
+                <a hidden href="static/assets/wherein-trulli.webp" data-caption="Trulli" aria-label="Ingrandisci: Trulli">
+                  <img src="static/assets/wherein-trulli.webp" width="750" height="1000" loading="lazy" alt="Tetti conici in pietra sopra le facciate bianche dei trulli.">
+                </a>
+                <a hidden href="static/assets/wherein-cantina.webp" data-caption="Cantina" aria-label="Ingrandisci: Cantina">
+                  <img src="static/assets/wherein-cantina.webp" width="1200" height="900" loading="lazy" alt="Un corridoio in cantina tra due file di grandi vasche.">
+                </a>
               </div>
               <div class="trip-controls" hidden>
                 <button type="button" aria-label="Foto precedente"><i class="arrow" aria-hidden="true"></i></button>
@@ -161,7 +171,13 @@
       <strong id="shot-title"></strong>
       <form method="dialog"><button type="submit" autofocus>Chiudi</button></form>
     </header>
-    <img alt="">
+    <div class="shot-frame"><img alt="" draggable="false"></div>
+    <div class="shot-navigation">
+      <button type="button" class="shot-previous" aria-label="Immagine precedente"><i class="arrow" aria-hidden="true"></i></button>
+      <div class="shot-dots" role="group" aria-label="Scegli un’immagine"></div>
+      <button type="button" class="shot-next" aria-label="Immagine successiva"><i class="arrow" aria-hidden="true"></i></button>
+    </div>
+    <p class="shot-status" role="status"></p>
   </dialog>
   <footer class="foot"><span><i class="location" aria-hidden="true"></i>Modica, Sicilia</span><a href="index.html#inizio">Torna alla presentazione <i class="arrow" aria-hidden="true"></i></a></footer>
 </body>
