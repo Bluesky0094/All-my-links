@@ -16,6 +16,18 @@ const fullShot = viewer.querySelector('img');
 const viewerDots = viewer.querySelector('.shot-dots');
 let viewerGallery = null;
 let opener = null;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const slideAnimations = new WeakMap();
+
+function animateSlide(image, direction) {
+  slideAnimations.get(image)?.cancel();
+  if (!direction || reducedMotion.matches || typeof image.animate !== 'function') return;
+  const animation = image.animate([
+    { transform: 'translateX(' + direction * 18 + 'px)', opacity: .76 },
+    { transform: 'translateX(0)', opacity: 1 }
+  ], { duration: 180, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+  slideAnimations.set(image, animation);
+}
 
 function addSwipe(target, move) {
   let start = null;
@@ -55,13 +67,14 @@ function markCurrent(buttons, index) {
   });
 }
 
-function updateViewer() {
+function updateViewer(direction = 0) {
   const slide = viewerGallery.slide();
   fullShot.src = slide.href;
   fullShot.alt = slide.querySelector('img').alt;
   viewer.querySelector('#shot-title').textContent = slide.dataset.caption;
   viewer.querySelector('.shot-status').textContent = slide.dataset.caption + ' · ' + (viewerGallery.index() + 1) + ' di ' + viewerGallery.count;
   markCurrent(viewerDots.children, viewerGallery.index());
+  animateSlide(fullShot, direction);
 }
 
 for (const gallery of document.querySelectorAll('[data-gallery]')) {
@@ -80,17 +93,20 @@ for (const gallery of document.querySelectorAll('[data-gallery]')) {
   const buttons = makeDots(dots, slides.length, select);
   const model = { slide: () => slides[current], index: () => current, count: slides.length, move };
 
-  function select(index) {
+  function select(index, direction = Math.sign(index - current)) {
+    const nextIndex = (index + slides.length) % slides.length;
+    const motion = nextIndex === current ? 0 : direction;
     slides[current].hidden = true;
-    current = (index + slides.length) % slides.length;
+    current = nextIndex;
     const slide = slides[current];
     slide.hidden = false;
     counter.textContent = enlarge ? slide.dataset.caption : gallery.dataset.gallery + ' ' + (current + 1) + ' di ' + slides.length;
     if (enlarge) enlarge.href = slide.href;
     markCurrent(buttons, current);
-    if (viewerGallery === model && viewer.open) updateViewer();
+    if (viewerGallery === model && viewer.open) updateViewer(motion);
+    else animateSlide(slide.querySelector('img'), motion);
   }
-  function move(step) { select(current + step); }
+  function move(step) { select(current + step, step); }
 
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
