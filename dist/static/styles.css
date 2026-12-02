@@ -19,7 +19,7 @@
 .story p + p { margin-top: .9em; }
 .story strong { font-weight: 610; }
 .section-intro { margin-bottom: clamp(1.75rem, 4vw, 3.25rem); }
-.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.8rem) clamp(1.25rem, 3vw, 3rem); }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.25rem, 3vw, 3rem); row-gap: clamp(4rem, 7vw, 6rem); }
 .project-media { display: grid; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); }
 .project-media img { width: 100%; height: 100%; min-height: 0; display: block; object-fit: cover; }
 .project-media img[src$="friginfest.webp"] { object-fit: contain; }
@@ -41,6 +41,7 @@
 @media (max-width: 700px) {
   .profile-hero, .split, .section-intro, .projects, .project-card:last-child:nth-child(odd) { grid-template-columns: minmax(0, 1fr); }
   .profile-hero, .split, .section-intro { gap: 1.35rem; }
+  .projects { row-gap: 4.5rem; }
   .project-card:last-child:nth-child(odd) { display: block; }
   .contents { column-gap: 1.1rem; }
 }
