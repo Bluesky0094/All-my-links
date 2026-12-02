@@ -19,14 +19,30 @@ let opener = null;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const slideAnimations = new WeakMap();
 
+const animationRequests = new WeakMap();
+let viewerRender = 0;
+
 function animateSlide(image, direction) {
   slideAnimations.get(image)?.cancel();
+  animationRequests.delete(image);
   if (!direction || reducedMotion.matches || typeof image.animate !== 'function') return;
-  const animation = image.animate([
-    { transform: 'translateX(' + direction * 18 + 'px)', opacity: .76 },
-    { transform: 'translateX(0)', opacity: 1 }
-  ], { duration: 180, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-  slideAnimations.set(image, animation);
+  const request = {};
+  animationRequests.set(image, request);
+
+  function play() {
+    if (animationRequests.get(image) !== request || reducedMotion.matches ||
+        image.closest('a')?.hidden || image.closest('dialog:not([open])')) return;
+    slideAnimations.set(image, image.animate([
+      { transform: 'translateX(' + direction * 44 + 'px)', opacity: .68 },
+      { transform: 'translateX(0)', opacity: 1 }
+    ], { duration: 250, easing: 'cubic-bezier(.22, .72, .24, 1)' }));
+  }
+
+  if (image.complete && image.naturalWidth) play();
+  else if (typeof image.decode === 'function') {
+    image.loading = 'eager';
+    image.decode().then(play, () => {});
+  } else image.addEventListener('load', play, { once: true });
 }
 
 function addSwipe(target, move) {
@@ -69,12 +85,23 @@ function markCurrent(buttons, index) {
 
 function updateViewer(direction = 0) {
   const slide = viewerGallery.slide();
-  fullShot.src = slide.href;
-  fullShot.alt = slide.querySelector('img').alt;
+  const version = ++viewerRender;
+  function show() {
+    if (version !== viewerRender) return;
+    fullShot.src = slide.href;
+    fullShot.alt = slide.querySelector('img').alt;
+    animateSlide(fullShot, direction);
+  }
+  if (direction && !reducedMotion.matches) {
+    // Leave the previous picture visible on a slow first swipe.
+    const next = new Image();
+    next.src = slide.href;
+    if (typeof next.decode === 'function') next.decode().then(show, show);
+    else show();
+  } else show();
   viewer.querySelector('#shot-title').textContent = slide.dataset.caption;
   viewer.querySelector('.shot-status').textContent = slide.dataset.caption + ' · ' + (viewerGallery.index() + 1) + ' di ' + viewerGallery.count;
   markCurrent(viewerDots.children, viewerGallery.index());
-  animateSlide(fullShot, direction);
 }
 
 for (const gallery of document.querySelectorAll('[data-gallery]')) {
@@ -136,6 +163,9 @@ viewer.addEventListener('keydown', event => {
   }
 });
 viewer.addEventListener('close', () => {
+  viewerRender++;
+  animationRequests.delete(fullShot);
+  slideAnimations.get(fullShot)?.cancel();
   (opener?.hidden ? viewerGallery?.slide() : opener)?.focus({ preventScroll: true });
   viewerGallery = null;
   opener = null;
