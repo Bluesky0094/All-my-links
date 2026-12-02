@@ -7,7 +7,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const motionKey = 'sc-motion-paused';
 const cycleMs = 12000;
 const spinPeriodMs = 60000;
-const releaseHoldMs = 2000;
+const releaseHoldMs = 350;
 const wrap = value => value - Math.floor(value);
 let paused = reduced.matches;
 try { paused ||= localStorage.getItem(motionKey) === 'true'; } catch {}
@@ -68,7 +68,7 @@ async function sync() {
     if (loading) return;
     loading = true;
     try {
-      const {createKnotScene} = await import('./knot-scene.js?v=3');
+      const {createKnotScene} = await import('./knot-scene.js?v=4');
       if (!visible()) return;
       scene = createKnotScene(canvas);
       scene.resize(stage.clientWidth, devicePixelRatio);
