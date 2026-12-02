@@ -89,7 +89,10 @@ function stripedMaterial(cycle) {
         + stripe(phase + footprint * 0.125) + stripe(phase + footprint * 0.375));
       groove = mix(groove, 0.334, smoothstep(3.14, 6.28, footprint));
       float light = clamp(0.52 + 0.49 * dot(normalize(surfaceNormal), vec3(-0.43,-0.56,0.58)), 0.0, 1.0);
-      gl_FragColor.rgb = vec3((12.0 + light * (57.0 + 177.0 * groove)) / 255.0);
+      // Keep the white stripes unchanged and shade the dark bands around the ink button color.
+      float darkBand = 11.0 + 24.0 * light;
+      float whiteBand = 12.0 + 234.0 * light;
+      gl_FragColor.rgb = vec3(mix(darkBand, whiteBand, groove) / 255.0);
     `);
   };
   return material;
