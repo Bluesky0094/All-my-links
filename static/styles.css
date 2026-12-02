@@ -49,7 +49,7 @@
 .trip-gallery { position: relative; }
 .trip-gallery .project-media img[hidden], .trip-controls[hidden] { display: none; }
 .trip-gallery img[height="1000"] { object-fit: contain; }
-.trip-gallery img:first-child { object-position: center 30%; }
+.trip-gallery .project-media a:first-child img { object-position: center 30%; }
 .trip-controls {
   position: absolute; right: .5rem; bottom: .5rem;
   display: inline-flex; align-items: center; border-radius: 2rem;
@@ -92,3 +92,31 @@
   max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem); object-fit: contain;
 }
 html:has(.shot-viewer[open]) { overflow: hidden; }
+
+/* Swipe galleries and single-line image labels. */
+[data-gallery] .project-media, .shot-frame { touch-action: pan-y pinch-zoom; }
+.trip-gallery .project-media a { display: block; min-height: 0; cursor: zoom-in; }
+.trip-gallery .project-media a[hidden] { display: none; }
+.trip-gallery .trip-controls { position: static; display: flex; justify-content: center; }
+.trip-gallery .trip-controls[hidden] { display: none; }
+.app-gallery-bar .trip-controls { min-width: 0; }
+.trip-controls button { flex: 0 0 44px; }
+.trip-controls span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.enlarge-shot { white-space: nowrap; }
+.gallery-dots, .shot-dots { display: flex; align-items: center; justify-content: center; }
+.gallery-dots button, .shot-viewer .shot-dots button {
+  display: grid; place-items: center; width: 34px; min-height: 36px;
+  padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer;
+}
+.gallery-dots button::after, .shot-dots button::after {
+  content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; opacity: .35;
+}
+.gallery-dots button[aria-current]::after, .shot-dots button[aria-current]::after { opacity: 1; }
+.shot-viewer { width: min(96vw, 75rem); }
+.shot-frame { display: grid; place-items: center; height: min(70vh, 58rem); height: min(70dvh, 58rem); }
+.shot-viewer img { max-height: 100%; }
+.shot-navigation { display: flex; gap: .25rem; justify-content: center; align-items: center; margin-top: .5rem; }
+.shot-navigation > button { display: grid; place-items: center; width: 44px; padding: 0; flex: 0 0 44px; }
+.shot-previous .arrow { transform: rotate(180deg); }
+.shot-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media print { .gallery-dots { display: none; } }
