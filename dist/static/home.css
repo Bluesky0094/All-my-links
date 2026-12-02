@@ -33,9 +33,6 @@
     --surface: #413048;
     --outline: #987f96;
   }
-  [data-theme="dark"] .knot-stage :is(canvas, img) {
-    filter: brightness(1.45) sepia(.38);
-  }
 }
 * { box-sizing: border-box; }
 body { margin: 0 auto; max-width: 120rem; min-height: 100svh; display: flex; flex-direction: column; padding-inline: var(--gutter); }
@@ -88,24 +85,15 @@ main { position: relative; flex: 1; display: grid; align-content: center; }
 .panel[hidden] { display: none; }
 main.in-motion { overflow: clip; }
 .panel.departing { position: absolute; top: 50%; translate: 0 -50%; pointer-events: none; }
-.intro, .services { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; align-items: center; }
-.intro-copy { padding-left: clamp(0rem, 1vw, 1.25rem); }
+.intro, .services { display: grid; gap: 4%; align-items: center; }
+.intro { grid-template-columns: minmax(0, 1fr); }
+.intro-copy { max-width: 62rem; padding-left: clamp(0rem, 1vw, 1.25rem); }
+.intro-copy h1 { font-size: clamp(4.7rem, 9.2vw, 9.5rem); }
 h1, h2 { font-size: clamp(4.7rem, 8.6vw, 9.5rem); font-weight: 420; line-height: .94; letter-spacing: -.075em; }
 h1 strong, h2 strong { font-weight: 700; }
-.intro-copy p { max-width: 34ch; color: var(--muted); font-size: clamp(1rem, 1.25vw, 1.22rem); line-height: 1.52; margin: 1.7rem 0 1.85rem; }
+.intro-copy p { max-width: 48ch; color: var(--muted); font-size: clamp(1rem, 1.25vw, 1.22rem); line-height: 1.52; margin: 1.7rem 0 1.85rem; }
 .primary { width: fit-content; gap: 1.6em; padding: .98em 1.32em; border: 1px solid var(--accent); border-radius: 100px; background: var(--accent); color: var(--on-accent); font-weight: 540; }
 .primary:hover { background: var(--accent-hover); }
-.art { display: grid; place-items: center; }
-.knot-stage { position: relative; width: min(92%, 34rem, 62svh); aspect-ratio: 1; margin-bottom: 32px; }
-.knot-stage img, .knot-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.knot-stage img { object-fit: contain; padding: 4%; }
-.knot-stage canvas { touch-action: pan-y pinch-zoom; cursor: grab; }
-.knot-stage canvas:active { cursor: grabbing; }
-.knot-motion { position: absolute; right: 0; bottom: -32px; display: grid; place-items: center; width: 44px; height: 44px; border: none; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
-.knot-motion:hover, .knot-motion:focus-visible { background: var(--surface); }
-.knot-motion::before { content: ""; box-sizing: border-box; width: 9px; height: 12px; border-inline: 3px solid; }
-.knot-motion[data-paused]::before { width: 0; border: solid transparent; border-width: 6px 0 6px 9px; border-left-color: currentColor; }
-.knot-stage [hidden] { display: none; }
 .services { grid-template-columns: .77fr 1.23fr; }
 .back { width: fit-content; margin-bottom: clamp(1rem, 3svh, 2.5rem); }
 .back i { transform: rotate(180deg); }
@@ -132,9 +120,9 @@ details[open] .plus::after { display: none; }
   .intro, .services { grid-template-columns: 1fr; }
   .intro { gap: 1.7rem; padding-block: 2rem; }
   .intro-copy { padding: 0; }
+  .intro-copy h1 { font-size: clamp(2.85rem, 11.6vw, 5.2rem); }
   h1, h2 { font-size: clamp(4.1rem, 15vw, 6rem); }
   .intro-copy p { margin: 1.1rem 0 1.25rem; }
-  .knot-stage { width: min(64vw, 29svh, 15rem); }
   .services { gap: 2rem; padding: 1.2rem 0 2rem; }
   .back { margin-bottom: 1rem; }
   .services h2 br { display: none; }
@@ -151,7 +139,7 @@ details[open] .plus::after { display: none; }
   .identity { gap: .35rem; }
 }
 @media print {
-  .mast, .foot, .art, .primary, .back { display: none; }
+  .mast, .foot, .primary, .back { display: none; }
   main { display: block; }
   .panel, .panel[hidden] { display: block; }
   .panel { padding: 1rem 0; }
