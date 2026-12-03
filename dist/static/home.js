@@ -1,6 +1,8 @@
 (() => {
   const intro = document.querySelector('#inizio');
   const services = document.querySelector('#servizi');
+  const sites = document.querySelector('#siti');
+  const panels = [intro, services, sites];
   const stage = document.querySelector('main');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let active;
@@ -21,7 +23,7 @@
       location.replace('profilo.html' + hash);
       return;
     }
-    const next = hash === '#servizi' || hash === '#competenze' ? services : intro;
+    const next = hash === '#competenze' ? services : panels.find(panel => '#' + panel.id === hash) || intro;
     if (next === active) return;
     const previous = active;
     active = next;
@@ -29,7 +31,7 @@
     for (const animation of animations) animation.cancel();
     animations = [];
     stage.classList.remove('in-motion');
-    for (const panel of [intro, services]) {
+    for (const panel of panels) {
       panel.classList.remove('departing');
       panel.hidden = panel !== next;
       panel.inert = panel !== next;
@@ -39,7 +41,7 @@
     window.scrollTo(0, 0);
     if (reduced.matches || pauseMotion || !next.animate) return;
 
-    const direction = next === services ? -1 : 1;
+    const direction = panels.indexOf(next) > panels.indexOf(previous) ? -1 : 1;
     previous.hidden = false;
     previous.classList.add('departing');
     stage.classList.add('in-motion');

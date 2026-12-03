@@ -97,7 +97,10 @@ h1 strong, h2 strong { font-weight: 700; }
 .services { grid-template-columns: .77fr 1.23fr; }
 .back { width: fit-content; margin-bottom: clamp(1rem, 3svh, 2.5rem); }
 .back i { transform: rotate(180deg); }
-.choices { border-top: 1px solid var(--ink); }
+.site-list a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--rule); font-size: clamp(1.35rem, 2vw, 2rem); font-weight: 550; }
+.site-list small { display: block; margin-top: .2rem; font-size: .95rem; font-weight: 400; color: var(--muted); }
+.site-list a:hover span { text-decoration: underline; }
+.choices, .site-list { border-top: 1px solid var(--ink); }
 details { border-bottom: 1px solid var(--rule); }
 summary { display: flex; align-items: center; justify-content: space-between; gap: .75em; cursor: pointer; min-height: 4.8rem; padding: .64em .15em .64em 0; font-size: clamp(1.5rem, 2.65vw, 3rem); line-height: 1.13; letter-spacing: -.055em; font-weight: 510; list-style: none; }
 summary::-webkit-details-marker { display: none; }
