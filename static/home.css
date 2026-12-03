@@ -109,7 +109,22 @@ summary:hover { color: var(--muted); }
 .plus::before, .plus::after { content: ""; position: absolute; background: currentColor; }
 .plus::before { width: 100%; height: 2px; top: calc(50% - 1px); }
 .plus::after { height: 100%; width: 2px; left: calc(50% - 1px); }
-details[open] .plus::after { display: none; }
+.choices .plus::after { transition: transform 200ms ease, opacity 200ms ease; }
+.choices details[open] .plus::after { transform: scaleY(0); opacity: 0; }
+
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  .choices details { interpolate-size: allow-keywords; }
+  .choices details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 240ms ease, content-visibility 240ms allow-discrete;
+  }
+  .choices details[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choices .plus::after { transition: none; }
+  .choices details::details-content { transition: none; }
+}
 .answer { padding: 0 1.5rem 1.45rem 0; line-height: 1.5; }
 .answer p { max-width: 50ch; color: var(--muted); margin-bottom: .5rem; }
 .answer a { display: inline-block; font-weight: 600; margin: .25rem 1.1rem 0 0; }
