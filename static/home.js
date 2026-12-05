@@ -63,3 +63,55 @@
   window.addEventListener('hashchange', showPanel);
   showPanel();
 })();
+
+const demo = document.querySelector('#demo');
+const form = demo.querySelector('form');
+const statusLine = form.querySelector('[role=status]');
+const submit = form.querySelector('[type=submit]');
+const local = ['localhost','127.0.0.1'].includes(location.hostname);
+let widget;
+document.querySelector('#request-demo').addEventListener('click', event => {
+  event.preventDefault();
+  demo.showModal();
+  if (local) {
+    statusLine.textContent = 'Anteprima locale. Nessuna email verrà inviata.';
+    return;
+  }
+  if (widget !== undefined || document.querySelector('#turnstile-loader')) return;
+  submit.disabled = true;
+  const script = document.createElement('script');
+  script.id = 'turnstile-loader';
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.onload = () => {
+    widget = turnstile.render('#verification', {
+      sitekey:'0x4AAAAAAGhbMEZzp4LDjDoe', action:'demo', size:'flexible',
+      callback: () => { submit.disabled = false; },
+      'expired-callback': () => { submit.disabled = true; },
+      'error-callback': () => { statusLine.textContent = 'Verifica non riuscita. Riprova.'; }
+    });
+  };
+  script.onerror = () => {
+    script.remove();
+    statusLine.textContent = 'Verifica non disponibile. Riapri il modulo o usa il link Email a fondo pagina.';
+  };
+  document.head.append(script);
+});
+demo.querySelector('[type="button"]').onclick = () => demo.close();
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (local || submit.disabled || widget === undefined) return;
+  submit.disabled = true;
+  statusLine.textContent = 'Invio in corso…';
+  const {nome,email,messaggio} = Object.fromEntries(new FormData(form));
+  try {
+    const response = await fetch('https://api.madebysc.com/demo', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({nome:nome.trim(),email,messaggio,token:turnstile.getResponse(widget)})
+    });
+    if (response.status !== 204) throw new Error();
+    form.reset();
+    statusLine.textContent = 'Richiesta inviata. Ti risponderò via email.';
+  } catch {
+    statusLine.textContent = 'Invio non confermato. Riprova o usa il link Email a fondo pagina.';
+  } finally { turnstile.reset(widget); }
+});

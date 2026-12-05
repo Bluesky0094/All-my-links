@@ -1,0 +1,13 @@
+import worker from './worker.mjs';
+import assert from 'node:assert/strict';
+let sent = 0;
+const env = {TURNSTILE_SECRET:'test', EMAIL:{send(m){assert.equal(m.replyTo,'test@example.org');sent++}}};
+const body = JSON.stringify({nome:'Test',email:'test@example.org',messaggio:'',token:'test'});
+const run = async (origin='https://madebysc.com') => (await worker.fetch(new Request('https://api.madebysc.com/demo',{method:'POST',body,headers:{origin,'Content-Type':'application/json','Content-Length':String(body.length)}}),env)).status;
+globalThis.fetch = async () => Response.json({success:false});
+assert.equal(await run(),403);
+globalThis.fetch = async () => Response.json({success:true,action:'demo',hostname:'madebysc.com'});
+assert.equal(await run('https://example.org'),403);
+assert.equal(await run('https://madebysc.pages.dev'),403);
+assert.equal(await run(),204);
+assert.equal(sent,1);
