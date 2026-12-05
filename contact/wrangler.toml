@@ -1,0 +1,7 @@
+name = "madebysc-contact"
+main = "worker.mjs"
+compatibility_date = "2026-06-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "api.madebysc.com", custom_domain = true }]
+send_email = [{ name = "EMAIL", destination_address = "stefanocaccamo1@outlook.com" }]
