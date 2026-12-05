@@ -179,3 +179,4 @@ summary:hover { color: var(--muted); }
 #demo p { color: var(--muted); font-size: .9rem; }
 #demo button { cursor: pointer; }
 #demo button[type="submit"] { background: var(--ink); color: var(--paper); }
+#demo form > div:has(> button) { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
